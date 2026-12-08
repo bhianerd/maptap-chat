@@ -1,0 +1,56 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		A1B2C3D4E5F600000000001D = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000008; };
+		A1B2C3D4E5F600000000002B = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002C; };
+		A1B2C3D4E5F600000000001E = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000007; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A1B2C3D4E5F6000000000020 = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001F; };
+		A1B2C3D4E5F6000000000022 = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000021; };
+		A1B2C3D4E5F6000000000024 = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000023; };
+		A1B2C3D4E5F6000000000026 = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000025; };
+		A1B2C3D4E5F6000000000028 = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000027; };
+		A1B2C3D4E5F600000000002D = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002E; };
+		A1B2C3D4E5F600000000002A = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000029; };
+		A1B2C3D4E5F6000000000013 = {isa = PBXContainerItemProxy; containerPortal = A1B2C3D4E5F6000000000001; proxyType = 1; remoteGlobalIDString = A1B2C3D4E5F600000000000C; remoteInfo = MapTapChatMessages; };
+		A1B2C3D4E5F6000000000011 = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 13; files = (A1B2C3D4E5F600000000001E, ); name = "Embed App Extensions"; runOnlyForDeploymentPostprocessing = 0; };
+		A1B2C3D4E5F6000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MapTapChat.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F6000000000007 = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MapTapChatMessages.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F6000000000008 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000002C = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000009 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000000A = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000001F = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000021 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameState.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000023 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapTapLink.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000025 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessagesViewController.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000027 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000002E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000029 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreCard.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000000F = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A1B2C3D4E5F6000000000002 = {isa = PBXGroup; children = (A1B2C3D4E5F6000000000004, A1B2C3D4E5F6000000000005, A1B2C3D4E5F6000000000003, ); sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000004 = {isa = PBXGroup; children = (A1B2C3D4E5F600000000002C, A1B2C3D4E5F6000000000009, ); path = App; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000005 = {isa = PBXGroup; children = (A1B2C3D4E5F600000000001F, A1B2C3D4E5F6000000000021, A1B2C3D4E5F6000000000023, A1B2C3D4E5F6000000000025, A1B2C3D4E5F6000000000027, A1B2C3D4E5F6000000000029, A1B2C3D4E5F600000000002E, A1B2C3D4E5F6000000000008, A1B2C3D4E5F600000000000A, ); path = MessagesExtension; sourceTree = "<group>"; };
+		A1B2C3D4E5F6000000000003 = {isa = PBXGroup; children = (A1B2C3D4E5F6000000000006, A1B2C3D4E5F6000000000007, ); name = Products; sourceTree = "<group>"; };
+		A1B2C3D4E5F600000000000B = {isa = PBXNativeTarget; buildConfigurationList = A1B2C3D4E5F6000000000015; buildPhases = (A1B2C3D4E5F600000000000D, A1B2C3D4E5F6000000000011, ); buildRules = (); dependencies = (A1B2C3D4E5F6000000000012, ); name = MapTapChat; productName = MapTapChat; productReference = A1B2C3D4E5F6000000000006; productType = "com.apple.product-type.application.messages"; };
+		A1B2C3D4E5F600000000000C = {isa = PBXNativeTarget; buildConfigurationList = A1B2C3D4E5F6000000000016; buildPhases = (A1B2C3D4E5F600000000000E, A1B2C3D4E5F600000000000F, A1B2C3D4E5F6000000000010, ); buildRules = (); dependencies = (); name = MapTapChatMessages; productName = MapTapChatMessages; productReference = A1B2C3D4E5F6000000000007; productType = "com.apple.product-type.app-extension.messages"; };
+		A1B2C3D4E5F6000000000001 = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1600; }; buildConfigurationList = A1B2C3D4E5F6000000000014; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base, ); mainGroup = A1B2C3D4E5F6000000000002; productRefGroup = A1B2C3D4E5F6000000000003; projectDirPath = ""; projectRoot = ""; targets = (A1B2C3D4E5F600000000000B, A1B2C3D4E5F600000000000C, ); };
+		A1B2C3D4E5F600000000000D = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A1B2C3D4E5F600000000002B, ); runOnlyForDeploymentPostprocessing = 0; };
+		A1B2C3D4E5F6000000000010 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A1B2C3D4E5F600000000001D, ); runOnlyForDeploymentPostprocessing = 0; };
+		A1B2C3D4E5F600000000000E = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A1B2C3D4E5F6000000000020, A1B2C3D4E5F6000000000022, A1B2C3D4E5F6000000000024, A1B2C3D4E5F6000000000026, A1B2C3D4E5F6000000000028, A1B2C3D4E5F600000000002A, A1B2C3D4E5F600000000002D, ); runOnlyForDeploymentPostprocessing = 0; };
+		A1B2C3D4E5F6000000000012 = {isa = PBXTargetDependency; target = A1B2C3D4E5F600000000000C; targetProxy = A1B2C3D4E5F6000000000013; };
+		A1B2C3D4E5F6000000000017 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = KDH8H294B2; ENABLE_USER_SCRIPT_SANDBOXING = YES; GCC_C_LANGUAGE_STANDARD = gnu17; IPHONEOS_DEPLOYMENT_TARGET = 17.0; MARKETING_VERSION = 1.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; GCC_OPTIMIZATION_LEVEL = 0; ONLY_ACTIVE_ARCH = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+		A1B2C3D4E5F6000000000018 = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEVELOPMENT_TEAM = KDH8H294B2; ENABLE_USER_SCRIPT_SANDBOXING = YES; GCC_C_LANGUAGE_STANDARD = gnu17; IPHONEOS_DEPLOYMENT_TARGET = 17.0; MARKETING_VERSION = 1.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; SWIFT_COMPILATION_MODE = wholemodule; VALIDATE_PRODUCT = YES; }; name = Release; };
+		A1B2C3D4E5F6000000000019 = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; INFOPLIST_FILE = App/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.bhianerd.maptapchat; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+		A1B2C3D4E5F600000000001A = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; INFOPLIST_FILE = App/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = com.bhianerd.maptapchat; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+		A1B2C3D4E5F600000000001B = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon"; INFOPLIST_FILE = MessagesExtension/Info.plist; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", ); PRODUCT_BUNDLE_IDENTIFIER = com.bhianerd.maptapchat.messages; PRODUCT_NAME = "$(TARGET_NAME)"; SKIP_INSTALL = YES; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+		A1B2C3D4E5F600000000001C = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = "iMessage App Icon"; INFOPLIST_FILE = MessagesExtension/Info.plist; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks", ); PRODUCT_BUNDLE_IDENTIFIER = com.bhianerd.maptapchat.messages; PRODUCT_NAME = "$(TARGET_NAME)"; SKIP_INSTALL = YES; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+		A1B2C3D4E5F6000000000014 = {isa = XCConfigurationList; buildConfigurations = (A1B2C3D4E5F6000000000017, A1B2C3D4E5F6000000000018, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A1B2C3D4E5F6000000000015 = {isa = XCConfigurationList; buildConfigurations = (A1B2C3D4E5F6000000000019, A1B2C3D4E5F600000000001A, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A1B2C3D4E5F6000000000016 = {isa = XCConfigurationList; buildConfigurations = (A1B2C3D4E5F600000000001B, A1B2C3D4E5F600000000001C, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = A1B2C3D4E5F6000000000001;
+}
