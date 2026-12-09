@@ -85,3 +85,6 @@ exactly where you left it, and MapTap saves round progress itself.
 **Sending may need one tap on Send.** Like Krillion Chat, the app tries `conversation.send`;
 when Messages refuses (it does in the simulator and when the app wasn't just tapped), the bubble
 is put in the text field and the player taps the blue Send arrow.
+
+## 2026-12-09: Quality gate (scripts/check.sh + GitHub Actions)
+scripts/check.sh is the local gate run before every push: XcodeGen (if no project is checked in), simulator build, the scheme's tests when it has a test target, SwiftLint if installed, gitleaks if installed. GitHub Actions only runs a gitleaks secret scan and checks this log exists, on Linux, because the repo is private and macOS runner minutes count 10x against the 2,000 free minutes; the real build stays local.
