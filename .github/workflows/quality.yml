@@ -5,7 +5,10 @@ on:
   pull_request:
   push:
     branches: [main]
-concurrency: { group: "quality-${{ github.ref }}", cancel-in-progress: true }
+# Pull requests cancel stale runs; each push to main gets its own group, so every push is secret-scanned.
+concurrency:
+  group: "quality-${{ github.event_name == 'pull_request' && github.ref || github.sha }}"
+  cancel-in-progress: true
 permissions: { contents: read, pull-requests: read }
 jobs:
   check:
