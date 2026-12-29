@@ -247,8 +247,9 @@ PY
 }
 
 commit_and_push() {  # MESSAGE
-  if ! git diff --cached --quiet; then
-    git commit -q -m "$1"
+  git diff --cached --quiet || git commit -q -m "$1"
+  # Also pushes a release commit that an earlier run made but couldn't push.
+  if [ -n "$(git rev-list "origin/$BRANCH..HEAD")" ]; then
     git push -q origin "$BRANCH" || die "Couldn't push to $BRANCH."
   fi
 }
@@ -258,6 +259,7 @@ VERSION=""; BUILD=""; JUST_UPLOADED=0
 if [ -f "$STATE" ]; then
   read -r sv sb sc < "$STATE" || true
   if [ "$sc" = "$(git rev-parse HEAD)" ] && ! git rev-parse -q --verify "refs/tags/v$sv-build$sb" >/dev/null; then
+    [ -z "$NEW_VERSION" ] || [ "$NEW_VERSION" = "$sv" ] || die "Release $sv (build $sb) didn't finish. Re-run without --version to finish it, or delete $STATE to start $NEW_VERSION instead."
     VERSION=$sv; BUILD=$sb
     echo "Picking up release $VERSION (build $BUILD) where it stopped."
     changelog_entry "$VERSION" "$BUILD"
@@ -306,10 +308,13 @@ fi
 TAG="v$VERSION-build$BUILD"
 
 # 4. Upload
-if tf has-build "$VERSION" "$BUILD"; then
+HAS_BUILD=0; tf has-build "$VERSION" "$BUILD" || HAS_BUILD=$?   # 0 there, 3 not there, else lookup failed
+if [ "$HAS_BUILD" = 0 ]; then
   echo "Build $BUILD is already in App Store Connect; skipping the upload."
 elif [ "$JUST_UPLOADED" = 1 ]; then
   echo "Build $BUILD is on its way to App Store Connect."
+elif [ "$HAS_BUILD" != 3 ]; then
+  die "Couldn't check App Store Connect for build $BUILD. Re-run to try again."
 elif [ "$BUILD_NUMBER_FROM_UPLOAD" = 1 ]; then
   step "Sending build $BUILD to App Store Connect again"
   resubmit_build "$VERSION" "$BUILD" || die "Couldn't send build $BUILD to App Store Connect."

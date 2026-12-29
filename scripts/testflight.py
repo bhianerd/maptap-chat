@@ -4,7 +4,8 @@ key is signed with the system openssl. Settings come from scripts/release.conf
 through environment variables (ASC_BUNDLE_ID and friends).
 
   testflight.py latest-build              highest build number uploaded so far
-  testflight.py has-build VERSION BUILD   exit 0 if that build is in App Store Connect
+  testflight.py has-build VERSION BUILD   exit 0 if that build is in App Store Connect,
+                                          3 if it isn't, 1 if the lookup failed
   testflight.py distribute VERSION BUILD NOTES_FILE
         wait for Apple's processing, set What to Test, give the build to the
         internal groups, set up the Friends group with a public link, add the
@@ -161,7 +162,8 @@ def groups(app):
 def friends_group(app, create):
     gs = groups(app)
     for g in gs:
-        if g["attributes"]["name"] == EXTERNAL_GROUP:
+        a = g["attributes"]
+        if a["name"] == EXTERNAL_GROUP and not a.get("isInternalGroup"):
             return g
     # An app set up before this script may call its public-link group something else.
     for g in gs:
@@ -171,6 +173,10 @@ def friends_group(app, create):
             return g
     if not create:
         return None
+    if any(g["attributes"]["name"] == EXTERNAL_GROUP for g in gs):
+        sys.exit("The TestFlight group '%s' is an internal group, so it can't have a public link. Rename it in "
+                 "App Store Connect, or set EXTERNAL_GROUP in scripts/release.conf to another name, then re-run."
+                 % EXTERNAL_GROUP)
     g = call("POST", "/betaGroups", {"data": {"type": "betaGroups",
              "attributes": {"name": EXTERNAL_GROUP, "publicLinkEnabled": True,
                             "publicLinkLimitEnabled": True, "publicLinkLimit": LINK_LIMIT,
@@ -180,12 +186,23 @@ def friends_group(app, create):
     return g
 
 
+def group_has_build(g, build_id):
+    url = "/betaGroups/%s/relationships/builds?limit=200" % g["id"]
+    while url:
+        page = call("GET", url)
+        if any(d["id"] == build_id for d in page.get("data", [])):
+            return True
+        url = (page.get("links") or {}).get("next")
+    return False
+
+
 def add_to_group(g, build_id):
     try:
         call("POST", "/betaGroups/%s/relationships/builds" % g["id"],
              {"data": [{"type": "builds", "id": build_id}]})
     except ApiError as e:
-        if e.code not in (409, 422):  # already in the group
+        # 409/422 can mean the build is already in the group; accept it only if it really is.
+        if e.code not in (409, 422) or not group_has_build(g, build_id):
             raise
 
 
@@ -223,7 +240,19 @@ def distribute(version, build, notes_file):
     # Test information that external testing needs (filled once per app)
     contact = None
     appl = call("GET", "/apps/%s/betaAppLocalizations" % app)["data"]
-    if not any(l["attributes"]["locale"] == "en-US" for l in appl):
+    en_app = [l for l in appl if l["attributes"]["locale"] == "en-US"]
+    if en_app:
+        # Fill in fields left empty on an existing localization; keep the ones already set.
+        have, missing = en_app[0]["attributes"], {}
+        if not have.get("description"):
+            missing["description"] = DESCRIPTION or "A test build for friends."
+        if not have.get("feedbackEmail"):
+            contact = contact or contact_details()
+            missing["feedbackEmail"] = contact["contactEmail"]
+        if missing:
+            call("PATCH", "/betaAppLocalizations/%s" % en_app[0]["id"], {"data": {
+                "type": "betaAppLocalizations", "id": en_app[0]["id"], "attributes": missing}})
+    else:
         contact = contact or contact_details()
         call("POST", "/betaAppLocalizations", {"data": {"type": "betaAppLocalizations",
              "attributes": {"locale": "en-US", "feedbackEmail": contact["contactEmail"],
@@ -253,7 +282,11 @@ def distribute(version, build, notes_file):
     # TestFlight beta review only. Never App Store review.
     subs = call("GET", "/betaAppReviewSubmissions?filter[build]=%s" % bid)["data"]
     if subs:
-        print("Beta review: %s." % (subs[0]["attributes"].get("betaReviewState") or "submitted").lower())
+        state = subs[0]["attributes"].get("betaReviewState") or "submitted"
+        if state == "REJECTED":
+            sys.exit("Apple's beta review rejected build %s. See why in App Store Connect (TestFlight tab), "
+                     "fix it, commit, then re-run to release a new build." % build)
+        print("Beta review: %s." % state.lower())
     else:
         try:
             call("POST", "/betaAppReviewSubmissions", {"data": {"type": "betaAppReviewSubmissions",
@@ -284,7 +317,7 @@ if __name__ == "__main__":
         if cmd == "latest-build":
             latest_build()
         elif cmd == "has-build":
-            sys.exit(0 if find_build(app_id(), sys.argv[2], sys.argv[3]) else 1)
+            sys.exit(0 if find_build(app_id(), sys.argv[2], sys.argv[3]) else 3)
         elif cmd == "distribute":
             distribute(sys.argv[2], sys.argv[3], sys.argv[4])
         elif cmd == "link":

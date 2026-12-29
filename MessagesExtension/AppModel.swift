@@ -162,7 +162,8 @@ final class AppModel: NSObject, ObservableObject {
           navigator.share = function (d) {
             var t = [d && d.title, d && d.text, d && d.url].filter(Boolean).join('\\n');
             // A daily result goes straight to the chat, so skip the system share sheet for it.
-            if (/Final score/i.test(t)) { report(t); return Promise.resolve(); }
+            // Daily results have a date before "Final score" (as ShareParser requires); others share normally.
+            if (/(January|February|March|April|May|June|July|August|September|October|November|December)\\s+\\d{1,2}\\b[\\s\\S]*Final score:\\s*\\d+/i.test(t)) { report(t); return Promise.resolve(); }
             return share(d);
           };
         }
